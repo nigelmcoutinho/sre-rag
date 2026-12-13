@@ -36,7 +36,6 @@ PROMPT = ChatPromptTemplate.from_messages([("system", SYSTEM_PROMPT), ("human", 
 def build_chain():
     llm = ChatAnthropic(
         model=settings.claude_model,
-        temperature=0,
         max_tokens=settings.max_tokens,
     )  # reads ANTHROPIC_API_KEY from the environment
     return PROMPT | llm | StrOutputParser()
